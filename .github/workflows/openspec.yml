@@ -1,0 +1,32 @@
+name: OpenSpec guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  openspec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install OpenSpec
+        run: npm install -g @fission-ai/openspec@2.4.1
+      - name: Specs and changes are valid
+        run: openspec validate --all --strict --no-interactive
+      - name: Code changes come with an OpenSpec change
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -Eq '^(my-behavior|bmb-server)/'; then
+            if ! echo "$changed" | grep -Eq '^openspec/(changes|specs)/'; then
+              echo "::error::Ця зміна чіпає архітектуру без плану в openspec/changes/. Спершу /openspec-propose, потім код."
+              exit 1
+            fi
+          fi
