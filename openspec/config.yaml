@@ -1,0 +1,58 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Write all artifacts in Ukrainian; keep the keywords SHALL / MUST / WHEN / THEN in English.
+  Money moves on-chain (USDT on BNB Smart Chain mainnet, escrow contract) and cannot be reversed:
+  every change that touches orders, payments or disputes must describe the on-chain step,
+  the Supabase step, and what happens if one succeeds and the other fails.
+  Secrets (Supabase service role key) live only in bmb-server, never in my-behavior.
+
+rules:
+  proposal:
+    - Improve the existing architecture step by step; never propose a rewrite, a new structure or a replacement of a working part.
+    - List the existing requirements the change keeps unchanged, and say in one line why the change cannot be done smaller.
+    - Out of scope by default - renaming files, folders, tables, sheet tabs or columns; changing data formats other parts read.
+  specs:
+    - Use ADDED and MODIFIED requirements. REMOVED or RENAMED only with a written reason and the owner's explicit approval in the proposal.
+  design:
+    - Reuse the current components and data contracts; a new component needs a reason why the existing one cannot be extended.
+operations:
+  apply:
+    guidance:
+      - Change only what the tasks name; no refactoring, renaming or reformatting outside them.
+      - If a task turns out to need a structural change, stop and update the proposal instead of doing it.
+  archive:
+    guidance:
+      - Before archiving, confirm the main specs still describe every part that existed before the change.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
